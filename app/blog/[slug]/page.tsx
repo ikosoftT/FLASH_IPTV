@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CalendarDays } from "lucide-react";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -183,39 +183,54 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     <>
       <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd(post)) }} />
       <article className="section-pad">
-        <Container className="max-w-4xl">
+        <Container>
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-champagne hover:text-white">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to blog
           </Link>
-          <header className="mt-8">
-            <Badge>{post.category}</Badge>
-            <h1 className="mt-6 text-balance text-4xl font-semibold leading-tight text-white sm:text-6xl">{post.h1}</h1>
-            <p className="mt-5 text-lg leading-8 text-platinum/70">{post.intro}</p>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm text-platinum/52">
-              <span>{post.author}</span>
-              <span>{post.date}</span>
-              <span>Updated {post.updatedDate}</span>
-              <span>{post.readTime}</span>
+          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,0.86fr)_minmax(360px,1.14fr)] lg:items-center">
+            <header>
+              <Badge>{post.category}</Badge>
+              <h1 className="mt-6 text-balance text-4xl font-semibold leading-tight text-white sm:text-6xl">{post.h1}</h1>
+              <p className="mt-5 text-lg leading-8 text-platinum/70">{post.intro}</p>
+              <div className="mt-6 flex flex-wrap gap-3 text-sm text-platinum/52">
+                <span>{post.author}</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                  {post.date}
+                </span>
+                <span>Updated {post.updatedDate}</span>
+                <span>{post.readTime}</span>
+              </div>
+            </header>
+            <ImageWithFallback
+              src={post.coverImage}
+              alt={`${post.title} IPTV guide cover`}
+              className="h-80 rounded-2xl border border-white/10 lg:h-[28rem]"
+              fallbackClassName="bg-gradient-to-br from-field/30 via-electric/24 to-champagne/24"
+              sizes="(max-width: 1024px) 100vw, 620px"
+            >
+              <div className="flex h-full items-end p-6">
+                <span className="rounded-full bg-ink/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
+                  Flash 4K IPTV Guide
+                </span>
+              </div>
+            </ImageWithFallback>
+          </div>
+          <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+            <div className="space-y-10">
+              {post.sections.filter((section) => section.heading !== "Current article audit").map((section) => (
+                <ArticleSection key={section.heading} section={section} />
+              ))}
             </div>
-          </header>
-          <ImageWithFallback
-            src={post.coverImage}
-            alt={`${post.title} IPTV guide cover`}
-            className="mt-10 h-72 rounded-[2rem] border border-white/10"
-            fallbackClassName="bg-gradient-to-br from-field/30 via-electric/24 to-champagne/24"
-            sizes="(max-width: 896px) 100vw, 896px"
-          >
-            <div className="flex h-full items-end p-8">
-              <span className="rounded-full bg-ink/60 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
-                Flash 4K IPTV Guide
-              </span>
-            </div>
-          </ImageWithFallback>
-          <div className="mt-12 space-y-10">
-            {post.sections.filter((section) => section.heading !== "Current article audit").map((section) => (
-              <ArticleSection key={section.heading} section={section} />
-            ))}
+            <aside className="sticky top-28 hidden rounded-2xl border border-white/10 bg-white/[0.045] p-5 lg:block">
+              <p className="text-sm font-semibold uppercase text-champagne">Article focus</p>
+              <div className="mt-4 space-y-3 text-sm leading-6 text-platinum/64">
+                <p>{post.targetKeyword}</p>
+                <p>{post.searchIntent}</p>
+                <p>{post.articleType}</p>
+              </div>
+            </aside>
           </div>
 
           <section className="mt-12">

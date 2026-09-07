@@ -22,14 +22,24 @@ export default function PricingPage() {
     <>
       <section className="pb-12 pt-16 sm:pt-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge>{pricingConfig.promoLabel}</Badge>
-            <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
-              Choose your Flash 4K IPTV package
-            </h1>
-            <p className="mt-5 text-lg leading-8 text-platinum/70">
-              Select 1, 2, or 3 devices, then activate your 3-month, 6-month, or best-value 12-month subscription directly through WhatsApp.
-            </p>
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div>
+              <Badge>{pricingConfig.promoLabel}</Badge>
+              <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
+                Choose a plan by screens, not guesswork
+              </h1>
+              <p className="mt-5 text-lg leading-8 text-platinum/70">
+                Select 1, 2, or 3 devices, then activate your 3-month, 6-month, or best-value 12-month subscription directly through WhatsApp.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+              {pricingConfig.deviceOptions.map((deviceCount) => (
+                <div key={deviceCount} className="rounded-xl bg-ink/60 px-3 py-5 text-center">
+                  <p className="text-3xl font-black text-white">{deviceCount}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase text-platinum/50">Device{deviceCount > 1 ? "s" : ""}</p>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="mt-12">
             <PricingCalculator />

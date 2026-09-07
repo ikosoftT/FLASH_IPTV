@@ -46,15 +46,21 @@ export default function SupportPage() {
     <>
       <section id="contact" className="pb-12 pt-16 sm:pt-20">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge>Support</Badge>
-            <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
-              WhatsApp support for activation, setup, and match-day help
-            </h1>
-            <p className="mt-5 text-lg leading-8 text-platinum/70">
-              Get help with package activation, Smart TV setup, Fire Stick installation, buffering fixes, EPG guide refresh, and account status.
-            </p>
-            <p className="mt-4 text-sm font-semibold text-champagne">{contact.responseTime} - {contact.supportHours}</p>
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+            <div>
+              <Badge>Support</Badge>
+              <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
+                WhatsApp support for activation, setup, and match-day help
+              </h1>
+              <p className="mt-5 text-lg leading-8 text-platinum/70">
+                Get help with package activation, Smart TV setup, Fire Stick installation, buffering fixes, EPG guide refresh, and account status.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-6">
+              <p className="text-sm font-semibold text-champagne">{contact.responseTime}</p>
+              <p className="mt-2 text-3xl font-semibold text-white">{contact.supportHours}</p>
+              <p className="mt-4 text-sm leading-7 text-platinum/62">Send device name, app name, and the issue. Support can respond with focused setup steps.</p>
+            </div>
           </div>
 
           <Card className="mt-12 grid items-center gap-8 overflow-hidden p-0 lg:grid-cols-[1.05fr_0.95fr]">

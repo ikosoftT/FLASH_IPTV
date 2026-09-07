@@ -1,4 +1,4 @@
-import { ArrowRight, Clapperboard, MessageCircle, MonitorSmartphone, Radio, ShieldCheck, Sparkles, Star, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clapperboard, MessageCircle, MonitorSmartphone, Play, Radio, Star, Zap } from "lucide-react";
 import { brand, contact, homeImages } from "@/lib/data";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -38,7 +38,7 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10 flex flex-col justify-center pb-12 pt-8 sm:pb-16 sm:pt-16 lg:pt-24">
-        <FadeUp className="grid gap-12 lg:grid-cols-[1fr_400px] lg:gap-16 lg:items-center">
+        <FadeUp className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(360px,460px)] lg:items-center lg:gap-14">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
               <Badge className="border-champagne/30 bg-black/40 px-5 py-2 text-champagne backdrop-blur-2xl uppercase tracking-wider text-xs shadow-lg">
@@ -50,12 +50,9 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 className="hero-title-modern mt-8 max-w-4xl text-balance text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-              <span className="block text-white drop-shadow-2xl">Premium</span>
-              <span className="hero-title-gold block mt-2">Flash 4K IPTV</span>
-              <span className="block mt-2 text-4xl font-extrabold text-platinum/90 sm:text-5xl lg:text-6xl">
-                Elevated.
-              </span>
+            <h1 className="hero-title-modern mt-8 max-w-4xl text-balance text-5xl font-black leading-[1.03] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+              <span className="block text-white drop-shadow-2xl">Premium IPTV for</span>
+              <span className="hero-title-gold mt-2 block">4K sports, movies, and live TV</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-platinum/80 sm:text-xl sm:leading-loose">
@@ -134,14 +131,31 @@ export function Hero() {
             </div>
           </div>
 
-          <aside
-            className="glass-premium relative w-full overflow-hidden rounded-2xl p-6 shadow-[0_30px_90px_rgba(0,0,0,0.5)] lg:self-center"
-            aria-label="Service stats"
-          >
+          <aside className="relative w-full overflow-hidden rounded-2xl border border-white/12 bg-ink/70 p-4 shadow-[0_30px_90px_rgba(0,0,0,0.5)] backdrop-blur-2xl lg:self-center" aria-label="Service stats">
             <div className="absolute inset-0 bg-gradient-to-br from-champagne/10 via-transparent to-electric/5 opacity-50" />
 
             <div className="relative z-10">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                <div className="relative aspect-video">
+                  <HeroBackgroundRotator slides={homeImages.streamingSetup} alt="Flash 4K IPTV multi-device setup" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+                  <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-live/30 bg-live/15 px-3 py-1 text-xs font-bold uppercase text-white backdrop-blur">
+                    <span className="h-2 w-2 rounded-full bg-live live-pulse" />
+                    Live Now
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase text-champagne">Flash 4K Control</p>
+                      <p className="mt-1 text-xl font-black text-white">Match-day ready</p>
+                    </div>
+                    <span className="grid h-11 w-11 place-items-center rounded-full bg-champagne text-ink shadow-gold">
+                      <Play className="h-5 w-5 fill-current" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-b border-white/10 pb-4">
                 <p className="text-xs font-bold uppercase tracking-widest text-champagne">
                   Why Flash 4K
                 </p>
@@ -170,7 +184,7 @@ export function Hero() {
                 <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-platinum/50">
                   Premium Benefits
                 </p>
-                <div className="space-y-2">
+                <div className="grid gap-2">
                   {[
                     "4K / FHD / HD Quality",
                     "Anti-Freeze Servers",
@@ -178,7 +192,7 @@ export function Hero() {
                     "7-Day Guarantee"
                   ].map((benefit) => (
                     <div key={benefit} className="flex items-center gap-2 text-sm text-platinum/80">
-                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-field" aria-hidden="true" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-field" aria-hidden="true" />
                       {benefit}
                     </div>
                   ))}

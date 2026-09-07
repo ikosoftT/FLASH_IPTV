@@ -6,34 +6,43 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function WhyChoose() {
   return (
-    <section className="section-pad relative overflow-hidden bg-white/[0.015]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(216,180,106,0.04),transparent_50%)]" />
+    <section className="section-pad relative overflow-hidden border-y border-white/10 bg-white/[0.018]">
+      <div className="pointer-events-none absolute inset-0 premium-grid opacity-60" />
       <Container>
-        <FadeUp>
-          <SectionHeading
-            eyebrow="Why choose us"
-            title="A premium service experience, not a reseller template"
-            description="Flash 4K IPTV focuses on live sports, fast WhatsApp activation, clear package choices, and guided setup across every major device."
-          />
-        </FadeUp>
-        <Stagger className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {whyChoose.map((item) => (
-            <Card
-              key={item.title}
-              variants={staggerItem}
-              className="group relative border-champagne/10 transition-all duration-500 hover:-translate-y-1 hover:border-champagne/25 hover:shadow-[0_24px_80px_rgba(216,180,106,0.06)]"
-            >
-              <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] bg-gradient-to-b from-champagne/[0.03] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="relative">
-                <item.icon className="h-7 w-7 text-champagne transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(216,180,106,0.3)]" aria-hidden="true" />
-                <h3 className="mt-5 text-xl font-semibold text-white transition-colors duration-300 group-hover:text-champagne-light">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-platinum/62">{item.description}</p>
-              </div>
-            </Card>
-          ))}
-        </Stagger>
+        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+          <FadeUp>
+            <SectionHeading
+              eyebrow="Why choose us"
+              title="Built like a streaming command center"
+              description="Flash 4K IPTV focuses on live sports, fast WhatsApp activation, clear package choices, and guided setup across every major device."
+              align="left"
+            />
+            <div className="mt-8 grid grid-cols-3 overflow-hidden rounded-2xl border border-white/10 bg-ink/60 text-center">
+              {["Stable", "Fast", "4K Ready"].map((item) => (
+                <div key={item} className="border-r border-white/10 px-3 py-5 text-sm font-semibold text-platinum/72 last:border-r-0">
+                  {item}
+                </div>
+              ))}
+            </div>
+          </FadeUp>
+          <Stagger className="grid gap-4 sm:grid-cols-2">
+            {whyChoose.map((item, index) => (
+              <Card
+                key={item.title}
+                variants={staggerItem}
+                className={index === 0 ? "group relative overflow-hidden border-champagne/20 sm:col-span-2" : "group relative overflow-hidden border-white/10"}
+              >
+                <div className="relative">
+                  <item.icon className="h-7 w-7 text-champagne transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(216,180,106,0.3)]" aria-hidden="true" />
+                  <h3 className="mt-5 text-xl font-semibold text-white transition-colors duration-300 group-hover:text-champagne-light">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-platinum/62">{item.description}</p>
+                </div>
+              </Card>
+            ))}
+          </Stagger>
+        </div>
       </Container>
     </section>
   );

@@ -4,7 +4,8 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { contact } from "@/lib/data";
+import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
+import { assets, contact } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -26,18 +27,34 @@ export default function FreeTrialPage() {
     <>
       <section className="section-pad">
         <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge>Free Trial</Badge>
-            <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
-              Test IPTV on your real device before choosing a plan
-            </h1>
-            <p className="mt-5 text-lg leading-8 text-platinum/70">
-              Request setup help through WhatsApp, test playback on the device you actually use, and confirm the app, EPG, and stream quality fit your home.
-            </p>
-            <Button href={whatsappUrl(contact.trialWhatsAppMessage)} className="mt-8" size="lg" target="_blank" rel="noreferrer">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Request Trial on WhatsApp
-            </Button>
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <Badge>Free Trial</Badge>
+              <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
+                Test IPTV on your real device before choosing a plan
+              </h1>
+              <p className="mt-5 text-lg leading-8 text-platinum/70">
+                Request setup help through WhatsApp, test playback on the device you actually use, and confirm the app, EPG, and stream quality fit your home.
+              </p>
+              <Button href={whatsappUrl(contact.trialWhatsAppMessage)} className="mt-8" size="lg" target="_blank" rel="noreferrer">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Request Trial on WhatsApp
+              </Button>
+            </div>
+            <ImageWithFallback
+              src={assets.devicesLineup}
+              alt="IPTV trial tested across home devices"
+              className="h-80 rounded-2xl border border-white/10 lg:h-[28rem]"
+              fallbackClassName="cinematic-fallback-bg"
+              sizes="(max-width: 1024px) 100vw, 620px"
+            >
+              <div className="flex h-full items-end p-6">
+                <div className="rounded-2xl border border-white/10 bg-ink/75 p-5 backdrop-blur">
+                  <p className="text-sm font-semibold text-champagne">Trial flow</p>
+                  <p className="mt-2 text-2xl font-semibold text-white">Device, network, player, EPG</p>
+                </div>
+              </div>
+            </ImageWithFallback>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-2">

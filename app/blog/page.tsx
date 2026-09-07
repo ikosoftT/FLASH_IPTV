@@ -18,16 +18,25 @@ export default function BlogPage() {
   return (
     <section className="section-pad">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+          <div>
             <Badge>Blog</Badge>
             <h1 className="mt-6 text-balance text-4xl font-semibold text-white sm:text-6xl">
-            World Cup 2026 IPTV trends, guides, and match-day advice
+              IPTV trends, setup guides, and match-day advice
             </h1>
             <p className="mt-5 text-lg leading-8 text-platinum/70">
-            Practical articles for World Cup 2026 streaming, Smart TV, Fire Stick, Android TV, EPG setup, low latency, buffering fixes, 4K sports, and choosing the right package.
+              Practical articles for 2026 streaming trends, Smart TV, Fire Stick, Android TV, EPG setup, low latency, buffering fixes, 4K sports, and choosing the right package.
             </p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:grid-cols-4">
+            {["Trends", "Setup", "Sports", "Security"].map((item) => (
+              <span key={item} className="rounded-xl bg-ink/60 px-3 py-4 text-center text-sm font-semibold text-platinum/75">
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {blogPosts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
               <Card className="h-full overflow-hidden p-0">
