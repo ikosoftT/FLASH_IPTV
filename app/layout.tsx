@@ -1,29 +1,22 @@
 import type { Metadata } from "next";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { Tracker } from "@/components/analytics/Tracker";
 import { brand } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
 
-config.autoAddCss = false;
-
 export const metadata: Metadata = createMetadata({
-  title: `${brand.name} - Premium IPTV for Live Sports, Movies & 4K TV`,
+  title: `${brand.name} — Live TV, Sports, Movies & Series`,
   description:
-    "Get premium Flash 4K IPTV with 26,000+ live channels, 100,000+ movies and series, HD/4K streaming, WhatsApp activation, and all-device support."
+    "Discover Flash 4K IPTV for live TV, sports, movies, and series. Explore plans, compatible devices, and guided setup with WhatsApp support.",
 });
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth">
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        {children}
+        <Tracker />
       </body>
     </html>
   );

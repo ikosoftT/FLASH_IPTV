@@ -1,48 +1,58 @@
 import Link from "next/link";
-import { brand, footerLinks } from "@/lib/data";
-import { Container } from "@/components/ui/Container";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-
+import { brand, contact } from "@/lib/data";
 export function Footer() {
   return (
-    <footer id="disclaimer" className="border-t border-white/10 bg-gradient-to-b from-ink/95 to-[#030408]">
-      <Container className="py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.25fr_2fr]">
+    <footer id="disclaimer" className="site-footer">
+      <div className="site-container">
+        <div className="site-footer-top">
           <div>
-            <Link href="/" className="group inline-flex" aria-label={`${brand.name} home`}>
-              <BrandLogo textClassName="sm:[&>span:first-child]:text-2xl" />
+            <Link href="/" aria-label="Flash 4K home">
+              <BrandLogo />
             </Link>
-            <p className="mt-5 max-w-md text-sm leading-7 text-platinum/64">{brand.description}</p>
-            <p className="mt-5 max-w-lg text-xs leading-6 text-platinum/45">{brand.disclaimer}</p>
+            <p>
+              More of what you love.
+              <br />A better way to watch it.
+            </p>
+            <a href={`mailto:${contact.email}`} className="site-footer-email">
+              Let’s talk <ArrowUpRight size={14} />
+            </a>
           </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {Object.entries(footerLinks).map(([title, links]) => (
-              <div key={title}>
-                <h2 className="relative text-sm font-semibold capitalize text-white before:mb-2 before:block before:h-px before:w-6 before:bg-champagne/60">
-                  {title}
-                </h2>
-                <ul className="mt-4 space-y-3">
-                  {links.map((link) => (
-                    <li key={`${title}-${link.label}`}>
-                      <Link
-                        className="relative text-sm text-platinum/58 transition-all duration-200 hover:translate-x-1 hover:text-champagne hover:drop-shadow-[0_0_8px_rgba(216,180,106,0.15)]"
-                        href={link.href}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="site-footer-links">
+            <div>
+              <h2>THE EXPERIENCE</h2>
+              <Link href="/features">Discover Flash 4K</Link>
+              <Link href="/channels">Explore channels</Link>
+              <Link href="/pricing">Find your plan</Link>
+              <Link href="/free-trial">Try it first</Link>
+            </div>
+            <div>
+              <h2>A LITTLE GUIDANCE</h2>
+              <Link href="/blog">The journal</Link>
+              <Link href="/support">Get support</Link>
+              <Link href="/support#guides">Device setup</Link>
+              <Link href="/#faq">Common questions</Link>
+            </div>
+            <div>
+              <h2>THE DETAILS</h2>
+              <Link href="/support#legal">Terms & privacy</Link>
+              <Link href="/#disclaimer">Service disclaimer</Link>
+              <Link href="/admin">
+                Admin workspace <ArrowUpRight size={11} />
+              </Link>
+            </div>
           </div>
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-platinum/48 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
-          <p>Secure streaming access. Premium setup. Clear support.</p>
+        <div className="site-footer-wordmark" aria-hidden="true">
+          FLASH 4K IPTV
         </div>
-      </Container>
+        <div className="site-footer-bottom">
+          <span>© 2027 {brand.name}</span>
+          <a href="#main-content">Back to top ↑</a>
+        </div>
+        <p className="site-footer-disclaimer">{brand.disclaimer}</p>
+      </div>
     </footer>
   );
 }

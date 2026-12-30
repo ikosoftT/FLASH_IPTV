@@ -30,3 +30,7 @@ Thumbs.db
 
 # typescript
 *.tsbuildinfo
+
+# browser test output
+/playwright-report/
+/test-results/

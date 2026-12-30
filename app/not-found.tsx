@@ -1,26 +1,23 @@
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { NotFoundTracker } from "@/components/analytics/Tracker";
 export default function NotFound() {
   return (
-    <section className="grid min-h-[70vh] place-items-center py-20">
-      <Container>
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-champagne/30 bg-champagne/10 text-champagne">
-            <Search className="h-7 w-7" aria-hidden="true" />
-          </span>
-          <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-champagne">404</p>
-          <h1 className="mt-4 text-balance text-4xl font-semibold text-white sm:text-6xl">This page is off the playlist</h1>
-          <p className="mt-5 text-lg leading-8 text-platinum/68">
-            The page you requested is not available. Return home or explore premium plans to continue.
-          </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="/">Go Home</Button>
-            <Button href="/pricing" variant="secondary">View Plans</Button>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <div className="public-site">
+      <NotFoundTracker />
+      <main className="site-container flex min-h-[80vh] flex-col items-start justify-center py-20">
+        <h1 className="mt-6 text-5xl font-normal tracking-tighter sm:text-7xl">
+          A little off track.
+          <br />
+          <span className="text-white/40">A fresh start?</span>
+        </h1>
+        <p className="mb-8 mt-6 text-sm text-white/50">
+          This page is no longer here. There’s still plenty to discover.
+        </p>
+        <Link href="/" className="site-button light">
+          Back to the experience <ArrowUpRight size={16} />
+        </Link>
+      </main>
+    </div>
   );
 }

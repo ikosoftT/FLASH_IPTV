@@ -9,12 +9,14 @@ export function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0
+    maximumFractionDigits: 0,
   }).format(value);
 }
 
 export function absoluteUrl(path = "") {
-  const siteUrl = "https://flash4kiptv.it.com";
+  const siteUrl = new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://flash4kiptv.it.com",
+  ).origin;
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
   return `${siteUrl}${normalizedPath}`;
