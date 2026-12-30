@@ -4,7 +4,7 @@ import { BlogGrid } from "@/components/sections/BlogGrid";
 import { toPostPreview } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/server/posts";
 import { createMetadata } from "@/lib/seo";
-export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = createMetadata({
   title: "The Journal — Streaming Guides & Insights | Flash 4K",
   description:

@@ -38,9 +38,7 @@ export function Footer() {
               <h2>THE DETAILS</h2>
               <Link href="/support#legal">Terms & privacy</Link>
               <Link href="/#disclaimer">Service disclaimer</Link>
-              <Link href="/admin">
-                Admin workspace <ArrowUpRight size={11} />
-              </Link>
+
             </div>
           </div>
         </div>

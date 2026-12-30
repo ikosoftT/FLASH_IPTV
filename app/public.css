@@ -957,6 +957,85 @@
   max-width: 270px;
   letter-spacing: 0;
 }
+.logo-marquee-section {
+  padding-block: 80px;
+  background: #0c0c0c;
+  border-block: 1px solid #ffffff14;
+  overflow: hidden;
+}
+.logo-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  padding-right: 16px;
+  animation: logo-marquee 36s linear infinite;
+}
+.logo-marquee-viewport:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+.logo-marquee-item {
+  flex: 0 0 auto;
+  width: 168px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  padding: 14px 20px;
+  background: #141414;
+  border: 1px solid #2c2c2c;
+  border-radius: 12px;
+}
+.logo-marquee-item img {
+  display: block;
+  max-width: 124px;
+  max-height: 44px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 650px) {
+  .logo-marquee-section {
+    padding-block: 55px;
+  }
+  .logo-marquee-item {
+    width: 132px;
+    height: 70px;
+    padding: 10px 14px;
+  }
+  .logo-marquee-item img {
+    max-width: 100px;
+    max-height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+  }
+}
 .site-pricing {
   padding: 95px 0 50px;
   background: #e9e9e9;
@@ -1123,20 +1202,65 @@
 .site-plan.featured li {
   color: #aaaaaa;
 }
-.site-pricing-foot {
+.site-payments {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid #d1d1d1;
+}
+.site-payments-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  margin-top: 24px;
   font-size: 9px;
   color: #868686;
 }
-.site-pricing-foot > a {
+.site-payments-head > a {
   display: flex;
   align-items: center;
   gap: 7px;
   color: #6d6d6d;
+}
+.site-payments-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  margin-top: 14px;
+}
+.site-payments-list li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  min-width: 82px;
+  padding: 0 12px;
+  background: #fcfcfc;
+  border: 1px solid #d8d8d8;
+  border-radius: 6px;
+}
+.site-payments-list li img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 22px;
+  max-width: 70px;
+  object-fit: contain;
+}
+.site-payments-list li.site-payment-compact {
+  min-width: 72px;
+}
+.site-payments-list li.site-payment-compact img {
+  max-height: 20px;
+  max-width: 20px;
+}
+.site-payments-list li span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #2b2b2b;
 }
 .site-pricing.standalone {
   padding-top: 50px;
@@ -3133,15 +3257,28 @@
   .site-plan li > svg {
     width: 11px;
   }
-  .site-pricing-foot {
-    font-size: 8px;
-    display: flex;
+  .site-payments {
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+  .site-payments-head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px;
   }
-  .site-pricing-foot > a {
+  .site-payments-head > a {
     font-size: 9px;
+  }
+  .site-payments-list {
+    gap: 8px;
+  }
+  .site-payments-list li {
+    height: 36px;
+    min-width: 72px;
+    padding: 0 10px;
+  }
+  .site-payments-list li.site-payment-compact {
+    min-width: 66px;
   }
   .site-pricing.standalone {
     padding-top: 35px;
@@ -3523,7 +3660,10 @@
   .site-plan-button {
     font-size: 12px;
   }
-  .site-pricing-foot {
+  .site-payments-head {
+    font-size: 11px;
+  }
+  .site-payments-list li span {
     font-size: 11px;
   }
 }
@@ -3994,13 +4134,19 @@
   bottom: 22px;
   right: 22px;
   z-index: 45;
-  background: #25d366;
-  color: #071d10;
-  gap: 8px;
-  padding: 13px 18px;
-  font-size: 14px;
+  background: #fff;
+  border: 1px solid #e4e4e4;
+  gap: 10px;
+  padding: 9px 15px;
+  font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 6px 28px #0005;
+  color: #1b1b1b;
+  box-shadow: 0 8px 30px #0004;
+}
+.direct-chat img {
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 .movie-section {
   padding-block: 48px;
@@ -4069,7 +4215,13 @@
   .direct-chat {
     bottom: 12px;
     right: 12px;
-    padding: 10px 14px;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .direct-chat img {
+    width: 24px;
+    height: 24px;
   }
   .movie-row small {
     font-size: 10px;
@@ -4731,8 +4883,6 @@
   .skeleton::after,
   .loading-shell,
   .loading-shell > *,
-  .hero-word-in,
-  .hero-word-out,
   .hero-wave,
   .gallery-track,
   .gallery-frame-image {
@@ -4918,64 +5068,8 @@
   transition: color 0.25s ease, gap 0.3s var(--ios-ease);
 }
 .site-cta-secondary:hover { color: #ffffff; gap: 13px; }
-.site-mobile-menu-button { width: 44px; height: 44px; padding: 0; }
-
-/* Hero headline: brand + cycling word */
-.iptv-hero h1 .hero-h1-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.16em;
-  color: #f5f5f7;
-  font-size: 0.6em;
-  font-weight: 600;
-  letter-spacing: -0.055em;
-}
-.hero-h1-mark {
-  width: 0.76em;
-  height: 0.76em;
-  border-radius: 0.2em;
-  flex-shrink: 0;
-  box-shadow: 0 2px 12px #ffffff20;
-}
-.iptv-hero h1 .hero-h1-categories {
-  color: #a4a4aa;
-  font-size: 0.68em;
-  letter-spacing: -0.055em;
-}
-.hero-word-viewport,
-.iptv-hero h1 .hero-word {
-  color: #f5f5f7;
-}
-.hero-word-viewport {
-  display: inline-grid;
-  vertical-align: bottom;
-  overflow: hidden;
-  line-height: 1.04;
-  padding-bottom: 0.05em;
-}
-.hero-word {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-  display: block;
-}
-@keyframes hero-word-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 108%, 0);
-    filter: blur(5px);
-  }
-  to { opacity: 1; transform: none; filter: none; }
-}
-@keyframes hero-word-out {
-  from { opacity: 1; transform: none; filter: none; }
-  to {
-    opacity: 0;
-    transform: translate3d(0, -108%, 0);
-    filter: blur(5px);
-  }
-}
-.hero-word-in { animation: hero-word-in 0.72s var(--ios-ease) both; }
-.hero-word-out { animation: hero-word-out 0.72s var(--ios-ease) both; }
+.public-site .site-mobile-menu-button { width: 44px; height: 44px; padding: 0; flex: none; }
+.site-mobile-menu-button svg { flex: none; }
 
 /* Ambient smooth wave backdrop */
 .hero-wave-backdrop {
@@ -5613,4 +5707,136 @@
   .hero-slide-deck {
     animation: none !important;
   }
+}
+
+#pricing-preview {scroll-margin-top: 88px; padding-block:clamp(28px,4vw,64px);}
+.plan-title {font:600 clamp(32px,5vw,72px)/1.1 system-ui;letter-spacing:-.055em;padding-block:clamp(25px,4vw,55px);}
+.site-pricing .site-section-heading {margin-bottom:24px}
+.site-pricing-selector button {min-height:44px;font-size:14px;padding-inline:12px}
+.site-plan-heading > svg {width:25px;height:25px}
+.site-plan-button svg {width:18px;height:18px;flex-shrink:0}
+.site-pricing .site-plan-button {min-height:48px;font-size:14px;gap:6px;justify-content:center}
+.site-pricing .site-plan-monthly {font-size:14px;line-height:1.5}
+.plan-inclusions {
+  margin-top: 26px;
+  color: #232327;
+  font-size: 15px;
+}
+.plan-inclusions h3 { font-weight: 600; }
+.plan-inclusions ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.plan-inclusions li { display: flex; align-items: center; gap: 8px; }
+.plan-inclusions svg { flex: none; }
+@media (min-width: 600px) {
+  .plan-inclusions ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 850px) {
+  .site-pricing-grid { grid-template-columns: 1fr; gap: 14px; }
+  .site-pricing-selector { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 16px; }
+  .site-pricing-selector > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .site-pricing-selector button { padding-inline: 2px; font-size: 13px; }
+  .site-pricing-selector > span { font-size: 14px; }
+  .site-pricing .site-plan {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    min-height: 0;
+  }
+  .site-plan .site-plan-heading { display:flex; margin:0; gap: 4px; flex-direction: column; }
+  .site-plan .site-plan-heading small { font-size: 10px; }
+  .site-plan h3 { margin: 0; font-size: 20px; letter-spacing: -.045em; }
+  .site-plan .site-plan-price { margin:0; display:grid; gap:3px; justify-items:end; }
+  .site-plan .site-plan-price strong { font-size: 30px; letter-spacing: -.05em; }
+  .site-plan .site-plan-price span { font-size: 11px; }
+  .site-pricing .site-plan-monthly, .site-plan .site-plan-button { grid-column: 1/-1; margin:0; width:100%; }
+  .public-site .site-mobile-menu-button { width:44px; min-width:44px; min-height:44px; }
+  .public-site .site-nav-trial { min-height:44px; font-size:13px; white-space:nowrap; }
+  .public-site .direct-chat {
+    width:48px;
+    height:48px;
+    padding:0;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .direct-chat span { display:none; }
+  .public-site:has(.site-mobile-nav) .direct-chat { visibility:hidden; }
+  .public-site .site-hero.iptv-hero h1 { font-size: clamp(40px, 12.3vw, 80px); margin-top:0; }
+  .iptv-hero .site-hero-content > p { margin-top:14px; }
+  .iptv-hero .site-hero-buttons { margin-top:18px; gap:8px; }
+  .iptv-hero .site-hero-buttons .site-button { font-size:13px; padding-inline:10px; gap:5px; min-height:48px; }
+  .public-site :is(input,select,textarea) {font-size:16px;}
+  .public-site .movie-section header button {width:44px;height:44px;}
+}
+@media (max-width: 380px) {
+  .iptv-hero .site-hero-buttons .site-button.text svg:first-child,
+  .movie-section header h2 svg, .site-nav-trial svg {display:none;}
+  .iptv-hero .site-hero-buttons .site-button {font-size:12px;padding-inline:8px;}
+  .site-plan .site-plan-heading small {padding:3px; font-size:9px;}
+  .movie-section header h2 {font-size:15px;}
+}
+@media (max-width: 350px) {
+  .iptv-hero .site-hero-buttons .site-button svg { display: none; }
+  .iptv-hero .site-hero-buttons .site-button { padding-inline: 7px; white-space: nowrap; }
+}
+@media (max-width:850px) {
+  #pricing-preview { scroll-margin-top: 0; padding-top: 20px; }
+  #pricing-preview .site-section-heading { gap: 8px; margin-bottom: 16px; }
+  #pricing-preview .site-section-heading h2 { font-size: clamp(24px, 6.7vw, 36px); line-height:1.1; margin:0; }
+  #pricing-preview .site-section-heading p { margin:0; line-height:1.45; font-size:14px; }
+  .public-site .site-nav-trial {padding-inline:10px; gap:5px;}
+}
+@media (max-width:850px) {
+  html[data-plans-visible] .direct-chat {visibility:hidden;}
+}
+
+.iptv-hero .hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .17em;
+  color: #cacace;
+}
+.hero-kicker .hero-h1-mark { width: 24px; height: 24px; }
+.public-site .site-hero.iptv-hero h1 {
+  margin: .24em 0 0;
+  font: 600 min(5.35vw, 88px)/1.04 system-ui, sans-serif;
+  letter-spacing: -.065em;
+}
+.iptv-hero h1 > span {
+  background: linear-gradient(105deg,#dedee3,#898990);
+  background-clip: text;
+  color: transparent;
+}
+.iptv-hero .site-hero-content > p { max-width: 43ch; color: #c4c4ca; }
+.iptv-hero .site-hero-buttons .site-button { min-height: 48px; white-space: nowrap; }
+.hero-slide-controls button { width: 44px; height: 44px; }
+@media(max-width: 850px) {
+  .public-site .site-hero.iptv-hero h1 {font-size: min(12vw,76px);}
+  .public-site .site-hero.iptv-hero {padding-top:26px;gap:20px;}
+  .iptv-hero .site-hero-buttons .site-button.light {flex:1;}
+  .hero-slide-chrome {bottom: 0;}
+}
+@media(max-width: 410px) {
+  .iptv-hero .site-hero-buttons .site-button svg {display:none;}
+  .iptv-hero .site-hero-buttons .site-button {padding-inline:7px;font-size:12px;}
+}
+@media(forced-colors:active) {
+  .iptv-hero h1 > span {color:CanvasText;}
+}
+@media (min-width:851px) and (max-width:1100px) {
+  .iptv-hero .site-hero-buttons .site-button {padding-inline:10px;gap:6px;font-size:13px;}
+  .iptv-hero .site-hero-buttons .site-button.text svg:first-child {display:none;}
+}
+@media (min-width:851px) and (max-width:1100px) {
+  .public-site .iptv-hero .site-hero-buttons {gap:6px;flex-wrap:nowrap;}
+  .public-site .iptv-hero .site-hero-buttons .site-button {padding-inline:8px;gap:4px;font-size:12px;}
+  .public-site .iptv-hero .site-hero-buttons .site-button svg {display:none;}
 }

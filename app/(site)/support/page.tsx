@@ -1,7 +1,8 @@
 import { CinemaHeader } from "@/components/sections/CinemaHeader";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageCircle, MonitorPlay } from "lucide-react";
+import { ArrowUpRight, Mail, MonitorPlay } from "lucide-react";
+import { WhatsAppMark } from "@/components/ui/WhatsAppMark";
 import { FAQ } from "@/components/sections/FAQ";
 import { contact, supportFaqs } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
@@ -56,7 +57,7 @@ export default function SupportPage() {
       />
       <section className="site-support-grid site-container">
         <div className="site-info-card">
-          <MessageCircle size={27} strokeWidth={1.5} />
+          <WhatsAppMark size={28} />
           <h2>Let’s talk it through.</h2>
           <p>
             Activation, player setup, or a quick question. Send your device
@@ -120,15 +121,8 @@ export default function SupportPage() {
           before purchasing. Use the service only where you have the required
           viewing rights.
         </p>
-        <h3>Privacy & website analytics</h3>
-        <p>
-          Our first-party analytics record page paths, referring domains, device
-          categories, and a random session ID stored for the lifetime of your
-          browser tab. Traffic records are retained for up to 180 days. We do
-          not store your IP address or full referrer URLs. Do Not Track and
-          Global Privacy Control are respected. Browser error messages are
-          scrubbed for common sensitive values; server reports use an error name
-          and reference instead of a stack trace. Messages sent through WhatsApp
+        <h3>Privacy</h3>
+        <p>Messages sent through WhatsApp
           or email are handled by those services. Contact{" "}
           <a href={`mailto:${contact.email}`}>{contact.email}</a> with privacy
           questions.

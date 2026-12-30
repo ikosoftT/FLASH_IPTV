@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { NotFoundTracker } from "@/components/analytics/Tracker";
 export default function NotFound() {
   return (
     <div className="public-site">
-      <NotFoundTracker />
       <main className="site-container flex min-h-[80vh] flex-col items-start justify-center py-20">
         <h1 className="mt-6 text-5xl font-normal tracking-tighter sm:text-7xl">
           A little off track.

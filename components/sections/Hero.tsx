@@ -11,16 +11,17 @@ import {
   Pause,
   Play,
   Tv,
-  MessageCircle,
 } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { WhatsAppMark } from "@/components/ui/WhatsAppMark";
 import { BrandMark } from "@/components/ui/BrandMark";
-import { CyclingWord } from "@/components/ui/CyclingWord";
+import { pricingConfig } from "@/lib/data";
+import { formatCurrency } from "@/lib/utils";
 import { WaveBackdrop } from "@/components/ui/WaveBackdrop";
 import { MovieRail, type Film } from "./MovieRail";
 
 export const SLIDE_DURATION = 5200;
-const HERO_WORDS = ["Movies.", "Films.", "Cinema.", "Blockbusters."];
+const entryPlan = pricingConfig.plansByDevices[1][0];
 
 function slideOffset(i: number, index: number, count: number) {
   let offset = i - index;
@@ -86,36 +87,36 @@ export function Hero({ films }: { films: Film[] }) {
       >
         <WaveBackdrop />
         <div className="site-hero-content">
-          <h1 className="hero-enter" style={{ animationDelay: "120ms" }}>
-            <span className="hero-h1-brand">
-              <BrandMark className="hero-h1-mark" /> FLASH 4K IPTV
-            </span>{" "}
+          <span className="hero-kicker">
+            <BrandMark className="hero-h1-mark" /> FLASH 4K IPTV
+          </span>
+          <h1>
+            Movies. Series.
             <br />
-            <CyclingWord words={HERO_WORDS} />{" "}
-            <br />
-            <span className="hero-h1-categories">Series. Live TV.</span>
+            <span>Live TV.</span>
           </h1>
-          <p className="hero-enter" style={{ animationDelay: "220ms" }}>
-            Stream on your Smart TV, Fire Stick, phone or laptop. Choose a plan
-            for up to three screens.
+          <p>
+            Watch on up to three screens at once. Stream on your Smart TV, Fire
+            Stick, phone or laptop.
           </p>
-          <div
-            className="site-hero-buttons hero-enter"
-            style={{ animationDelay: "310ms" }}
-          >
-            <Link href="/free-trial" className="site-button light">
+          <div className="site-hero-buttons">
+            <Link href="#pricing-preview" className="site-button light">
               <Tv size={16} strokeWidth={1.9} aria-hidden="true" />
-              Start free trial
+              View plans · {formatCurrency(entryPlan.price)} for{" "}
+              {entryPlan.months} months
             </Link>
-            <Link href="/pricing" className="site-button text">
+            <Link href="/free-trial" className="site-button text">
               <Layers3 size={16} strokeWidth={1.9} aria-hidden="true" />
-              View plans
+              Free trial
               <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
             </Link>
           </div>
         </div>
 
-        <div className="site-hero-art hero-enter" style={{ animationDelay: "180ms" }}>
+        <div
+          className="site-hero-art hero-enter"
+          style={{ animationDelay: "180ms" }}
+        >
           <div className="podium-waves" aria-hidden="true" key={index}>
             <i />
             <i />
@@ -133,7 +134,9 @@ export function Hero({ films }: { films: Film[] }) {
                   key={item.url}
                   className="site-screen film-screen hero-slide"
                   href={whatsappUrl(
-                    "Hi Flash 4K, is " + item.title + " available in my region?",
+                    "Hi Flash 4K, is " +
+                      item.title +
+                      " available in my region?",
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -145,14 +148,14 @@ export function Hero({ films }: { films: Film[] }) {
                     src={item.cover}
                     alt=""
                     fill
-                    priority={i < 2}
+                    priority={i === 0}
                     unoptimized
                     sizes="(max-width: 850px) 90vw, 45vw"
                   />
                   <div className="film-caption">
                     <h2>{item.title}</h2>
                     <span>
-                      <MessageCircle size={16} /> Ask about availability
+                      <WhatsAppMark size={16} /> Ask on WhatsApp
                     </span>
                   </div>
                 </a>
@@ -172,17 +175,19 @@ export function Hero({ films }: { films: Film[] }) {
                 onClick={() => goTo(index - 1)}
                 disabled={count < 2}
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={20} />
               </button>
               <button
                 type="button"
                 aria-label={
-                  paused ? "Play featured slideshow" : "Pause featured slideshow"
+                  paused
+                    ? "Play featured slideshow"
+                    : "Pause featured slideshow"
                 }
                 onClick={() => setPaused((value) => !value)}
                 disabled={count < 2 || reduced}
               >
-                {paused ? <Pause size={14} /> : <Play size={14} />}
+                {paused ? <Play size={18} /> : <Pause size={18} />}
               </button>
               <button
                 type="button"
@@ -190,7 +195,7 @@ export function Hero({ films }: { films: Film[] }) {
                 onClick={() => goTo(index + 1)}
                 disabled={count < 2}
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={20} />
               </button>
             </div>
           </div>

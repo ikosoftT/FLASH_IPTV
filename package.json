@@ -7,17 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "db:setup": "tsx scripts/setup-db.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
-    "format": "prettier --write app components lib scripts tests *.ts *.json README.md"
+    "format": "prettier --write app components lib tests *.ts *.json README.md"
   },
   "dependencies": {
     "clsx": "latest",
     "lucide-react": "latest",
     "next": "^16.5.3",
-    "postgres": "^4.4.0",
     "react": "latest",
     "react-dom": "latest",
     "react-markdown": "^10.1.0",

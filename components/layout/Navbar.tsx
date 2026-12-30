@@ -50,9 +50,14 @@ export function Navbar() {
           ))}
         </nav>
         <div className="site-nav-actions">
-          <Link href="/free-trial" className="site-nav-trial">
+          <Link
+            href={pathname === "/" ? "#pricing-preview" : "/pricing"}
+            onClick={() => setOpen(false)}
+            className="site-nav-trial"
+            aria-label="View plans"
+          >
             <Sparkles size={14} strokeWidth={1.9} aria-hidden="true" />
-            <span>Try the experience</span>
+            <span>View plans</span>
             <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
           </Link>
           <button
@@ -62,7 +67,7 @@ export function Navbar() {
             aria-controls="mobile-navigation"
             onClick={() => setOpen(!open)}
           >
-            {open ? <X size={21} /> : <Menu size={21} />}
+            {open ? <X size={32} /> : <Menu size={32} />}
           </button>
         </div>
       </div>

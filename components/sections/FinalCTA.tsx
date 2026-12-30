@@ -20,7 +20,7 @@ export function FinalCTA() {
         style={{ ["--reveal-delay" as string]: "190ms" }}
       >
         <Play size={15} strokeWidth={1.9} aria-hidden="true" />
-        Step into the experience
+        Start free trial
         <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
       </Link>
       <Link
@@ -30,7 +30,7 @@ export function FinalCTA() {
         style={{ ["--reveal-delay" as string]: "240ms" }}
       >
         <Layers3 size={14} strokeWidth={1.9} aria-hidden="true" />
-        Or explore our plans
+        Compare plans
         <ArrowUpRight size={13} aria-hidden="true" />
       </Link>
     </section>

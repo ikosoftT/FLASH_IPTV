@@ -1,12 +1,7 @@
 import { CinemaHeader } from "@/components/sections/CinemaHeader";
 import type { Metadata } from "next";
-import {
-  ArrowUpRight,
-  MessageCircle,
-  MonitorPlay,
-  ShieldCheck,
-  Wifi,
-} from "lucide-react";
+import { ArrowUpRight, MonitorPlay, ShieldCheck, Wifi } from "lucide-react";
+import { WhatsAppMark } from "@/components/ui/WhatsAppMark";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { FAQ } from "@/components/sections/FAQ";
 import { contact } from "@/lib/data";
@@ -47,7 +42,7 @@ export default function FreeTrialPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <MessageCircle size={16} /> Request your trial{" "}
+            <WhatsAppMark size={18} /> Request your trial{" "}
             <ArrowUpRight size={16} />
           </a>
           <p className="mt-5 text-xs">

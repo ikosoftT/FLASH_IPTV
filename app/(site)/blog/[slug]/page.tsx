@@ -10,7 +10,10 @@ import { ArticleContent } from "@/components/ui/ArticleContent";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BlogCard } from "@/components/sections/BlogGrid";
-export const dynamic = "force-dynamic";
+
+export async function generateStaticParams() {
+  return (await getPublishedPosts()).map(({ slug }) => ({ slug }));
+}
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublicPost((await params).slug);

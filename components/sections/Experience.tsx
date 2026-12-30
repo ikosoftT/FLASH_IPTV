@@ -150,8 +150,8 @@ export function Experience({ films }: { films: Film[] }) {
           data-reveal-from="left"
         >
           <Image
-            src={films[3].cover}
-            alt={`Movie poster for ${films[3].title}`}
+            src={films[4].cover}
+            alt={`Movie poster for ${films[4].title}`}
             fill
             unoptimized
             sizes="(max-width: 650px) 100vw, 50vw"

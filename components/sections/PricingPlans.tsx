@@ -1,16 +1,70 @@
 "use client";
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Check,
-  MessageCircle,
   Monitor,
-  Sparkles,
+  CalendarDays,
+  CalendarRange,
+  BadgePercent,
 } from "lucide-react";
 import { pricingConfig } from "@/lib/data";
 import { formatCurrency } from "@/lib/utils";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { WhatsAppMark } from "@/components/ui/WhatsAppMark";
+
+const paymentMethods = [
+  { name: "Visa", src: "/imgs/payments/visa.svg", width: 62, height: 20 },
+  {
+    name: "Mastercard",
+    src: "/imgs/payments/mastercard.svg",
+    width: 30,
+    height: 24,
+  },
+  { name: "PayPal", src: "/imgs/payments/paypal.svg", width: 70, height: 19 },
+  {
+    name: "Apple Pay",
+    src: "/imgs/payments/apple-pay.svg",
+    width: 54,
+    height: 22,
+  },
+  {
+    name: "Google Pay",
+    src: "/imgs/payments/google-pay.svg",
+    width: 59,
+    height: 22,
+  },
+  {
+    name: "Tether (USDT)",
+    src: "/imgs/payments/tether.svg",
+    width: 20,
+    height: 20,
+    label: "USDT",
+  },
+  {
+    name: "Bitcoin (BTC)",
+    src: "/imgs/payments/bitcoin.svg",
+    width: 20,
+    height: 20,
+    label: "BTC",
+  },
+];
+
 export function PricingPlans({ standalone = false }: { standalone?: boolean }) {
+  useEffect(() => {
+    const plans = document.getElementById("pricing-preview");
+    if (!plans) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      document.documentElement.toggleAttribute("data-plans-visible", entry.isIntersecting);
+    });
+    observer.observe(plans);
+    return () => {
+      observer.disconnect();
+      document.documentElement.removeAttribute("data-plans-visible");
+    };
+  }, []);
+
   const [devices, setDevices] = useState<1 | 2 | 3>(1);
   return (
     <section
@@ -21,22 +75,14 @@ export function PricingPlans({ standalone = false }: { standalone?: boolean }) {
         {!standalone && (
           <div className="site-section-heading" data-reveal>
             <div>
-              <h2>
-                A little commitment.
-                <br />
-                <span>A world to discover.</span>
-              </h2>
+              <h2>Plans for every screen.</h2>
             </div>
-            <p>
-              Keep it flexible or settle in for longer.
-              <br />
-              Great entertainment starts with the right fit.
-            </p>
+            <p>Choose simultaneous screens, then select a duration.</p>
           </div>
         )}
         <div className="site-pricing-selector" data-reveal>
           <span>
-            <Monitor size={16} /> How many screens feel like home?
+            <Monitor size={16} /> Screens
           </span>
           <div role="group" aria-label="Number of simultaneous devices">
             {([1, 2, 3] as const).map((count) => (
@@ -51,35 +97,26 @@ export function PricingPlans({ standalone = false }: { standalone?: boolean }) {
             ))}
           </div>
         </div>
-        <div className="site-pricing-grid" key={devices}>
-          {pricingConfig.plansByDevices[devices].map((plan, i) => (
+        <div className="site-pricing-grid" aria-live="polite">
+          {pricingConfig.plansByDevices[devices].map((plan) => (
             <div
               className={`site-plan ${plan.months === 12 ? "featured" : ""}`}
               key={plan.months}
-              data-reveal
-              style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
             >
               <div className="site-plan-heading">
-                <span>
-                  {plan.months === 3
-                    ? "A FRESH START"
-                    : plan.months === 6
-                      ? "GET COMFORTABLE"
-                      : "STAY A LITTLE LONGER"}
-                </span>
-                {plan.months === 12 && <small>BEST VALUE ↗</small>}
+                {plan.months === 12 ? (
+                  <BadgePercent />
+                ) : plan.months === 6 ? (
+                  <CalendarRange />
+                ) : (
+                  <CalendarDays />
+                )}
+                {plan.months === 12 && <small>BEST VALUE</small>}
               </div>
               <h3>{plan.label}</h3>
-              <p>
-                {plan.months === 3
-                  ? "A little room to explore."
-                  : plan.months === 6
-                    ? "More of your kind of entertainment."
-                    : "Your whole year, in a new frame."}
-              </p>
               <div className="site-plan-price">
                 <strong>{formatCurrency(plan.price)}</strong>
-                <span>USD / {plan.months} months</span>
+                <span>USD total</span>
               </div>
               <div className="site-plan-monthly">
                 {new Intl.NumberFormat("en-US", {
@@ -87,8 +124,7 @@ export function PricingPlans({ standalone = false }: { standalone?: boolean }) {
                   currency: "USD",
                   minimumFractionDigits: 2,
                 }).format(plan.price / plan.months)}{" "}
-                per month equivalent · {devices}{" "}
-                {devices === 1 ? "screen" : "screens"}
+                per month · {devices} {devices === 1 ? "screen" : "screens"}
               </div>
               <a
                 href={whatsappUrl(
@@ -98,31 +134,56 @@ export function PricingPlans({ standalone = false }: { standalone?: boolean }) {
                 rel="noopener noreferrer"
                 className="site-plan-button"
               >
-                <Sparkles size={15} strokeWidth={1.9} aria-hidden="true" />
-                Make it yours
+                <WhatsAppMark />
+                Choose {plan.months} months
                 <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
               </a>
-              <ul>
-                {[
-                  "Live TV, movies & series",
-                  "HD / FHD / 4K where available",
-                  "Compatible devices & EPG guide",
-                  "Personal setup support",
-                ].map((perk) => (
-                  <li key={perk}>
-                    <Check size={13} />
-                    {perk}
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
         </div>
-        <div className="site-pricing-foot">
-          <span>Activation and payment arranged directly with our team.</span>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={14} /> Need a hand choosing?
-          </a>
+        <div className="plan-inclusions">
+          <h3>Included in every plan</h3>{" "}
+          <ul>
+            {[
+              "Live TV, movies & series",
+              "HD / FHD / 4K where available",
+              "Compatible devices & EPG guide",
+              "Personal setup support",
+            ].map((perk) => (
+              <li key={perk}>
+                <Check size={13} />
+                {perk}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="site-payments" data-reveal>
+          <div className="site-payments-head">
+            <span>Accepted payments</span>
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+              <WhatsAppMark size={15} /> Direct messages
+            </a>
+          </div>
+          <ul
+            className="site-payments-list"
+            aria-label="Accepted payment methods"
+          >
+            {paymentMethods.map((method) => (
+              <li
+                key={method.name}
+                className={method.label ? "site-payment-compact" : undefined}
+              >
+                <Image
+                  src={method.src}
+                  alt={method.name}
+                  width={method.width}
+                  height={method.height}
+                  unoptimized
+                />
+                {method.label && <span>{method.label}</span>}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

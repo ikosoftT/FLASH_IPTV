@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { whatsappUrl } from "@/lib/whatsapp";
+import { WhatsAppMark } from "@/components/ui/WhatsAppMark";
 import { CursorWaves } from "@/components/layout/CursorWaves";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -26,15 +26,8 @@ export default function SiteLayout({
         rel="noopener noreferrer"
         aria-label="Message Flash 4K on WhatsApp"
       >
-        <i className="direct-chat-ring" aria-hidden="true" />
-        <i className="direct-chat-ring second" aria-hidden="true" />
-        <Image
-          src="/imgs/whatsapp-logo.svg"
-          alt=""
-          width={28}
-          height={28}
-          unoptimized
-        />
+        <WhatsAppMark size={28} />
+        <span>Direct messages</span>
       </a>
     </div>
   );

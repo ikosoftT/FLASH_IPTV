@@ -20,7 +20,7 @@ export default function FeaturesPage() {
         description="Explore picture quality, live TV guides, and devices for watching at home or on the move."
         posters={["6824968363", "6828622577", "279238067"]}
       />
-      <Experience films={movieCatalog.slice(90, 94)} />
+      <Experience films={movieCatalog.slice(90, 95)} />
       <FAQ />
       <FinalCTA />
     </>
